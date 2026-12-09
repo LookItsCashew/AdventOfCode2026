@@ -2,11 +2,21 @@
 
 using namespace std;
 
+array<int, 3> find_top_3_badges(map<int, int> *badge_freq)
+{
+    array<int, 3> top_3 = { 0, 0, 0 };
+    return top_3;
+}
+
 int main()
 {
     println("+++ Day 1 challenge +++");
 
-    filesystem::path filePath = "C:\\Coding\\AdventOfCode2026\\ChallengeInputs\\Day1Input.txt";
+    filesystem::path filePath = filesystem::current_path()
+        .parent_path()
+        .parent_path()
+        .append("ChallengeInputs")
+        .append("Day1Input.txt");
 
     if (!filesystem::exists(filePath)) { return EXIT_FAILURE; }
 
@@ -16,6 +26,7 @@ int main()
     fstream InputFile(filePath);
     while (getline(InputFile, fileContents))
     {
+        // String-to-int
         int converted = stoi(fileContents);
         badges.push_back(converted);
     }
@@ -36,7 +47,7 @@ int main()
         last_badge = badge;
     }
 
-
+    auto top_3 = find_top_3_badges(&freq_map);
 
     return EXIT_SUCCESS;
 }
