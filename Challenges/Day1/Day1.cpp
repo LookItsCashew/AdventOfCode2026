@@ -50,11 +50,7 @@ int main()
 {
     println("+++ Day 1 challenge +++");
 
-    filesystem::path filePath = filesystem::current_path()
-        .parent_path()
-        .parent_path()
-        .append("ChallengeInputs")
-        .append("Day1Input.txt");
+    filesystem::path filePath = CHALLENGE_INPUT_BASE_PATH.append("Day1Input.txt");
 
     if (!filesystem::exists(filePath)) { return EXIT_FAILURE; }
 
