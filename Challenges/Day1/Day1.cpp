@@ -2,48 +2,48 @@
 
 using namespace std;
 
-array<int, 3> find_top_3_badges(map<int, int> *badge_freq)
+array<int, 3> findTop3Badges(map<int, int> *badgeFreq)
 {
-    array<int, 3> top_3 = { 0, 0, 0 };
+    array<int, 3> top3 = { 0, 0, 0 };
     
     int i = 0;
     while (i <= 2)
     {
-        auto max_it = max_element(
-            badge_freq->begin(), 
-            badge_freq->end(), 
+        auto maxIt = max_element(
+            badgeFreq->begin(), 
+            badgeFreq->end(), 
             [](const auto& a, const auto& b) { return a.second < b.second; }
         );
         
-        top_3.at(i) = max_it->first;
-        auto cleared_it = badge_freq->erase(max_it);
+        top3.at(i) = maxIt->first;
+        auto clearedIt = badgeFreq->erase(maxIt);
 
         i++;
     }
     
-    return top_3;
+    return top3;
 }
 
-array<int, 3> find_lowest_3_badges(map<int, int> *badge_freq)
+array<int, 3> findLowest3Badges(map<int, int> *badgeFreq)
 {
-    array<int, 3> lowest_3 = { 0, 0, 0 };
+    array<int, 3> lowest3 = { 0, 0, 0 };
 
     int i = 0;
     while (i <= 2)
     {
-        auto min_it = min_element(
-            badge_freq->begin(),
-            badge_freq->end(),
+        auto minIt = min_element(
+            badgeFreq->begin(),
+            badgeFreq->end(),
             [](const auto& a, const auto& b) { return a.second < b.second; }
         );
 
-        lowest_3.at(i) = min_it->first;
-        auto cleared_it = badge_freq->erase(min_it);
+        lowest3.at(i) = minIt->first;
+        auto clearedIt = badgeFreq->erase(minIt);
 
         i++;
     }
 
-    return lowest_3;
+    return lowest3;
 }
 
 int main()
@@ -68,26 +68,26 @@ int main()
 
     sort(badges.begin(), badges.end());
     
-    int last_badge = 0;
-    map<int, int> freq_map;
+    int lastBadge = 0;
+    map<int, int> freqMap;
     for (int badge : badges)
     {
-        if (badge == last_badge) { continue; }
+        if (badge == lastBadge) { continue; }
 
         print("Finding frequency of badge ID: {} - ", badge);
         int freq = count(badges.begin(), badges.end(), badge);
         println("{}", freq);
-        freq_map.insert({ badge, freq });
-        last_badge = badge;
+        freqMap.insert({ badge, freq });
+        lastBadge = badge;
     }
 
-    auto top_3 = find_top_3_badges(&freq_map);
-    auto bottom_3 = find_lowest_3_badges(&freq_map);
-    println("The top 3 badges are {0}, {1}, and {2}", top_3[0], top_3[1], top_3[2]);
-    println("Product of badge IDs: {}", top_3[0] * top_3[1] * top_3[2]);
+    auto top3 = findTop3Badges(&freqMap);
+    auto bottom3 = findLowest3Badges(&freqMap);
+    println("The top 3 badges are {0}, {1}, and {2}", top3[0], top3[1], top3[2]);
+    println("Product of badge IDs: {}", top3[0] * top3[1] * top3[2]);
 
-    println("The lowest 3 badges are {0}, {1}, and {2}", bottom_3[0], bottom_3[1], bottom_3[2]);
-    println("Product of badge IDs: {}", bottom_3[0] * bottom_3[1] * bottom_3[2]);
+    println("The lowest 3 badges are {0}, {1}, and {2}", bottom3[0], bottom3[1], bottom3[2]);
+    println("Product of badge IDs: {}", bottom3[0] * bottom3[1] * bottom3[2]);
 
     return EXIT_SUCCESS;
 }
