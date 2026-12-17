@@ -30,6 +30,18 @@ class PathSolver
             }
         }
 
+        void optimizePath(string origPath)
+        {
+            string newPath;
+            // get count of each character in path
+            int rCount = count(origPath.begin(), origPath.end(), 'r');
+            int oCount = count(origPath.begin(), origPath.end(), 'o');
+            int yCount = count(origPath.begin(), origPath.end(), 'y');
+            int gCount = count(origPath.begin(), origPath.end(), 'g');
+            int bCount = count(origPath.begin(), origPath.end(), 'b');
+            int vCount = count(origPath.begin(), origPath.end(), 'v');
+        }
+
     private:
         int distanceToNextCheckpoint(char nextChkpt)
         {
