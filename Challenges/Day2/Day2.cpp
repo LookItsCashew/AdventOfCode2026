@@ -34,12 +34,22 @@ class PathSolver
         {
             string newPath;
             // get count of each character in path
-            int rCount = count(origPath.begin(), origPath.end(), 'r');
-            int oCount = count(origPath.begin(), origPath.end(), 'o');
-            int yCount = count(origPath.begin(), origPath.end(), 'y');
-            int gCount = count(origPath.begin(), origPath.end(), 'g');
-            int bCount = count(origPath.begin(), origPath.end(), 'b');
-            int vCount = count(origPath.begin(), origPath.end(), 'v');
+            string r(count(origPath.begin(), origPath.end(), 'r'), 'r');
+            string o(count(origPath.begin(), origPath.end(), 'o'), 'o');
+            string y(count(origPath.begin(), origPath.end(), 'y'), 'y');
+            string g(count(origPath.begin(), origPath.end(), 'g'), 'g');
+            string b(count(origPath.begin(), origPath.end(), 'b'), 'b');
+            string v(count(origPath.begin(), origPath.end(), 'v'), 'v');
+
+            // create new string made by appending in reverse order to maintain max distance
+            newPath.append(r)
+                .append(v)
+                .append(b)
+                .append(g)
+                .append(y)
+                .append(o);
+            
+            this->solveRobotPathDist(newPath);
         }
 
     private:
@@ -81,7 +91,8 @@ int main()
 
     println("Robot's program: {}", fileContents);
     PathSolver solver;
-    solver.solveRobotPathDist(fileContents);
+    //solver.solveRobotPathDist(fileContents);
+    solver.optimizePath(fileContents);
     println("Distance traveled: {}", solver.distanceCovered);
 
     return EXIT_SUCCESS;
